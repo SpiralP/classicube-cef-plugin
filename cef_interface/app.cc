@@ -81,6 +81,10 @@ void MyApp::OnBeforeCommandLineProcessing(
     }
   }
 
+  // Chromium appends --devtools-flags to the DevTools frontend URL; the
+  // frontend's `panel` query param picks the initially selected main panel.
+  command_line->AppendSwitchWithValue("devtools-flags", "panel=console");
+
   // force Chromium's Ozone backend to X11/XWayland;
   // Wayland support is unreliable.
   command_line->AppendSwitchWithValue("ozone-platform", "x11");

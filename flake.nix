@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-utils.url = "github:SpiralP/nix-flake-utils";
   };
 
@@ -126,6 +126,7 @@
             ZSTD_SYS_USE_PKG_CONFIG = "1";
             OPENSSL_LIB_DIR = "${lib.getLib pkgs.openssl}/lib";
             OPENSSL_INCLUDE_DIR = "${lib.getDev pkgs.openssl}/include";
+            dontCargoUseSystemLibs = true;
 
             dontUseCargoParallelTests = true;
             useNextest = true;
